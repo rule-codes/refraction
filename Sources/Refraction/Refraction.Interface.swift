@@ -46,7 +46,7 @@ extension Refraction.Interface {
             return .totalInternalReflection(Refraction.reflected(direction, at: normal))
         }
         let along = ratio * cosine - inside.squareRoot()
-        return .transmitted(Vector(InlineArray { ratio * direction[$0] + along * normal[$0] }))
+        return .transmitted(Vector(InlineArray { ratio * direction[Ordinal(UInt($0))] + along * normal[Ordinal(UInt($0))] }))
     }
 }
 
@@ -55,18 +55,18 @@ extension Refraction.Interface where Scalar: Trigonometry.Circular {
     /// normal, by Snell's law: `n₁ sin θ₁ = n₂ sin θ₂`. Where `ratio · sin θ₁` exceeds 1 in size no
     /// light crosses, and the outcome is total internal reflection at the angle of incidence.
     @inlinable
-    public func refracted(incidence: Radian<Scalar>) -> Refraction.Outcome<Radian<Scalar>> {
+    public func refracted(incidence: Angle.Radian.Value<Scalar>) -> Refraction.Outcome<Angle.Radian.Value<Scalar>> {
         let sine = ratio * incidence.sin.value
         guard abs(sine) <= 1 else { return .totalInternalReflection(incidence) }
-        return .transmitted(Radian<Scalar>.asin(Scale(sine)))
+        return .transmitted(Angle.Radian.Value<Scalar>.asin(Scale(sine)))
     }
 
     /// The critical angle: the angle of incidence from which on all light is reflected, `asin(n₂ / n₁)`.
     /// Nil where light goes into a medium of an index at least its own, where every angle crosses.
     @inlinable
-    public var critical: Radian<Scalar>? {
+    public var critical: Angle.Radian.Value<Scalar>? {
         guard incident > transmitted else { return nil }
-        return Radian<Scalar>.asin(Scale(transmitted.value / incident.value))
+        return Angle.Radian.Value<Scalar>.asin(Scale(transmitted.value / incident.value))
     }
 }
 

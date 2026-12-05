@@ -15,7 +15,7 @@ extension Refraction {
         at normal: Vector<N, Scalar>
     ) -> Vector<N, Scalar> {
         let twice = 2 * Self.dot(direction, normal)
-        return Vector(InlineArray { direction[$0] - twice * normal[$0] })
+        return Vector(InlineArray { direction[Ordinal(UInt($0))] - twice * normal[Ordinal(UInt($0))] })
     }
 
     /// The sum of the componentwise products, from the first component on.
@@ -25,7 +25,7 @@ extension Refraction {
         var sum = a[0] * b[0]
         var index = 1
         while index < N {
-            sum += a[index] * b[index]
+            sum += a[Ordinal(UInt(index))] * b[Ordinal(UInt(index))]
             index += 1
         }
         return sum

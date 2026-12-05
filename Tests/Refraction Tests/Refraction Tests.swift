@@ -45,7 +45,7 @@ extension `Refraction Tests` {
                 for angle in angles {
                     let bent = interface.refracted(incoming(angle), at: up).transmission ?? Vector(repeating: .nan)
                     #expect(`Refraction Tests`.close(bent, incoming(angle)))
-                    let incidence = Radian<Double>(_unchecked: angle)
+                    let incidence = Angle.Radian.Value<Double>(_unchecked: angle)
                     #expect(`Refraction Tests`.close(interface.refracted(incidence: incidence).transmission?.underlying ?? .nan, angle))
                 }
             }
@@ -70,7 +70,7 @@ extension `Refraction Tests` {
                     #expect(`Refraction Tests`.close(bent[0] * bent[0] + bent[1] * bent[1] + bent[2] * bent[2], 1))
                     #expect(bent[1] == 0 && bent[2] < 0)
                     #expect(`Refraction Tests`.close(incident * Double.sin(angle), transmitted * bent[0]))
-                    let theta = try #require(interface.refracted(incidence: Radian(_unchecked: angle)).transmission)
+                    let theta = try #require(interface.refracted(incidence: Angle.Radian.Value(_unchecked: angle)).transmission)
                     #expect(`Refraction Tests`.close(incident * Double.sin(angle), transmitted * Double.sin(theta.underlying)))
                     #expect(`Refraction Tests`.close(Double.sin(theta.underlying), bent[0]))
                 }
@@ -96,10 +96,10 @@ extension `Refraction Tests` {
             #expect(Interface(from: 1.5, into: 1.5).critical == nil)
             for angle in angles {
                 let vector = interface.refracted(incoming(angle), at: up)
-                let scalar = interface.refracted(incidence: Radian(_unchecked: angle))
+                let scalar = interface.refracted(incidence: Angle.Radian.Value(_unchecked: angle))
                 if angle > critical + 1e-9 {
                     #expect(vector == .totalInternalReflection(Refraction.reflected(incoming(angle), at: up)))
-                    #expect(scalar == .totalInternalReflection(Radian(_unchecked: angle)))
+                    #expect(scalar == .totalInternalReflection(Angle.Radian.Value(_unchecked: angle)))
                     #expect(vector.transmission == nil)
                 } else if angle < critical - 1e-9 {
                     #expect(vector.transmission != nil)
