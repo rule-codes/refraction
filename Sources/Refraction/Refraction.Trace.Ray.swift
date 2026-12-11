@@ -1,17 +1,11 @@
 extension Refraction.Trace {
-    /// A ray on its way, or one that has left.
     public struct Ray {
         public var origin: Vector<3, Scalar>
         public var direction: Vector<3, Scalar>
-        /// The share of the light it carries.
         public var weight: Scalar
-        /// How far the light went within the body.
         public var length: Scalar
-        /// How many surfaces it met.
         public var depth: Int32
-        /// The surface it left last.
         public var from: Int32
-        /// Whether it runs within the body.
         public var inside: Bool
 
         @inlinable

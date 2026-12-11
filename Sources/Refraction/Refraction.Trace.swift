@@ -1,17 +1,11 @@
 extension Refraction {
-    /// The paths of light through a body: at each surface a ray meets, the share Fresnel's equations reflect goes one
-    /// way and the rest, by Snell's law, the other, each followed to the next surface in turn.
     public struct Trace<Scalar: BinaryFloatingPoint> {
-        /// How many surfaces a ray meets before it is taken as it is.
         public var interfaces: Int32
 
-        /// The least share of the light a ray carries: lighter ones are dropped.
         public var least: Scalar
 
-        /// The least share of a reflected ray that is followed: lighter ones are taken as they are.
         public var branch: Scalar
 
-        /// A trace of rays that carry at least 1/512, branch at 1/16 and meet eight surfaces.
         @inlinable
         public init(interfaces: Int32 = 8, least: Scalar = 1 / 512, branch: Scalar = 1 / 16) {
             self.interfaces = interfaces
@@ -22,8 +16,6 @@ extension Refraction {
 }
 
 extension Refraction.Trace {
-    /// Follows a ray that meets a body of an index, at least a vacuum's, at its origin, where the surface has a normal.
-    /// `next` gives the surface a ray meets next, and `leaving` takes the rays that meet none.
     @inlinable
     @inline(always)
     public func run(
@@ -36,7 +28,6 @@ extension Refraction.Trace {
         run(entering: ray, normal: normal, index: index, keeping: Refraction.Trace<Scalar>.Rays.self, next: next, leaving: leaving)
     }
 
-    /// `run(entering:normal:index:next:leaving:)` with the rays that wait kept where `Kept` keeps them.
     @inlinable
     @inline(always)
     public func run<Kept: Refraction.Waiting>(

@@ -1,5 +1,4 @@
 extension Refraction.Trace {
-    /// A surface a ray meets: how far along it, the unit normal there, on either side, and which surface it is.
     public struct Surface {
         public var distance: Scalar
         public var normal: Vector<3, Scalar>

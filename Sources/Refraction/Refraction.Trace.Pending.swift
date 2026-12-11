@@ -1,6 +1,4 @@
 extension Refraction.Trace {
-    /// Rays that wait to be followed, the last one first. When sixteen wait, one more takes the lightest one's place,
-    /// if it carries more.
     @usableFromInline
     internal struct Pending<Kept: Refraction.Waiting> where Kept.Scalar == Scalar {
         @usableFromInline

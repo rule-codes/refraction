@@ -1,5 +1,4 @@
 extension Refraction.Trace {
-    /// Sixteen rays kept in place.
     public struct Rays: Refraction.Waiting {
         @usableFromInline
         internal var rays: InlineArray<16, Refraction.Trace<Scalar>.Ray>

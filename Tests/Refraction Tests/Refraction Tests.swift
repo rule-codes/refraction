@@ -15,17 +15,14 @@ extension `Refraction Tests` {
         close(a[0], b[0], within: tolerance) && close(a[1], b[1], within: tolerance) && close(a[2], b[2], within: tolerance)
     }
 
-    /// The unit direction going down into a surface whose normal is +z, at `angle` to the normal.
     static func incoming(_ angle: Double) -> Vector<3, Double> {
         Vector([Double.sin(angle), 0, -Double.cos(angle)])
     }
 
     static let up = Vector<3, Double>([0, 0, 1])
 
-    /// Angles of incidence from head-on to nearly grazing.
     static let angles: [Double] = stride(from: 0.0, to: Double.pi / 2, by: Double.pi / 90).map { $0 }
 
-    /// Index pairs light crosses between, both ways round.
     static let interfaces: [Interface] = [
         Interface(from: .vacuum, into: 1.5),
         Interface(from: 1.5, into: .vacuum),
