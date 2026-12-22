@@ -14,3 +14,6 @@ extension Refraction.Ball {
 }
 
 extension Refraction.Ball.Focal: Sendable where Scalar: Sendable {}
+
+extension Refraction.Ball.Focal: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Refraction.Ball.Focal: Swift.Hashable where Scalar: Swift.Hashable {}

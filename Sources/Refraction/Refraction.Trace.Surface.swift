@@ -12,3 +12,7 @@ extension Refraction.Trace {
         }
     }
 }
+
+extension Refraction.Trace.Surface: Swift.Sendable where Scalar: Swift.Sendable {}
+extension Refraction.Trace.Surface: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Refraction.Trace.Surface: Swift.Hashable where Scalar: Swift.Hashable {}

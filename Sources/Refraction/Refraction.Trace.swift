@@ -53,15 +53,12 @@ extension Refraction.Trace {
             var on = ray
             on.length = ray.length + (ray.inside ? surface.distance : 0)
             on.depth = ray.depth + 1
-            if through >= least {
-                let crossed = interface.refracted(ray.direction, at: against).transmission
-                if crossed != nil || !ray.inside {
-                    var across = on
-                    across.weight = through
-                    across.inside = !ray.inside
-                    across.direction = crossed ?? ray.direction
-                    pending.append(across)
-                }
+            if through >= least, let crossed = interface.refracted(ray.direction, at: against).transmission {
+                var across = on
+                across.weight = through
+                across.inside = !ray.inside
+                across.direction = crossed
+                pending.append(across)
             }
             if kept >= least {
                 on.weight = kept
@@ -85,3 +82,7 @@ extension Refraction.Trace {
         }
     }
 }
+
+extension Refraction.Trace: Swift.Sendable where Scalar: Swift.Sendable {}
+extension Refraction.Trace: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Refraction.Trace: Swift.Hashable where Scalar: Swift.Hashable {}

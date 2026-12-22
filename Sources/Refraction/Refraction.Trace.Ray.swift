@@ -28,3 +28,7 @@ extension Refraction.Trace {
         }
     }
 }
+
+extension Refraction.Trace.Ray: Swift.Sendable where Scalar: Swift.Sendable {}
+extension Refraction.Trace.Ray: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Refraction.Trace.Ray: Swift.Hashable where Scalar: Swift.Hashable {}

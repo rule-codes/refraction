@@ -17,3 +17,5 @@ extension Refraction.Trace.Rays {
         set { rays[Int(index)] = newValue }
     }
 }
+
+extension Refraction.Trace.Rays: Swift.Sendable where Scalar: Swift.Sendable {}
