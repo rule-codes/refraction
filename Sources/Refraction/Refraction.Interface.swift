@@ -33,7 +33,7 @@ extension Refraction.Interface {
             return .totalInternalReflection(Refraction.reflected(direction, at: normal))
         }
         let along = ratio * cosine - inside.squareRoot()
-        return .transmitted(Vector(InlineArray { ratio * direction[Ordinal(UInt($0))] + along * normal[Ordinal(UInt($0))] }))
+        return .transmitted(Vector(InlineArray { ratio * direction.components[$0] + along * normal.components[$0] }))
     }
 }
 
