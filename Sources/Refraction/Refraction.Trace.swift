@@ -38,6 +38,7 @@ extension Refraction.Trace {
         next: (Refraction.Trace<Scalar>.Ray) -> Refraction.Trace<Scalar>.Surface?,
         leaving: (Refraction.Trace<Scalar>.Ray) -> Void
     ) where Kept.Scalar == Scalar {
+        guard ray.depth < .max else { return leaving(ray) }
         let index = Swift.max(index, .vacuum)
         var pending = Refraction.Trace<Scalar>.Pending<Kept>()
         var ray = ray
@@ -52,7 +53,7 @@ extension Refraction.Trace {
             let kept = ray.weight * mirrored
             var on = ray
             on.length = ray.length + (ray.inside ? surface.distance : 0)
-            on.depth = ray.depth + 1
+            on.depth = ray.depth &+ 1
             if through >= least, let crossed = interface.refracted(ray.direction, at: against).transmission {
                 var across = on
                 across.weight = through
@@ -67,9 +68,8 @@ extension Refraction.Trace {
             }
             var met = false
             while !met {
-                guard pending.count > 0 else { return }
-                pending.count &-= 1
-                ray = pending.rays[pending.count]
+                guard let following = pending.removeLast() else { return }
+                ray = following
                 if ray.depth < interfaces, let found = next(ray) {
                     ray.origin += ray.direction.scaled(by: found.distance)
                     ray.from = found.number

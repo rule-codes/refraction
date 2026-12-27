@@ -6,6 +6,15 @@
     extension Allocations {
         typealias Trace = Refraction.Trace<Double>
 
+        struct Kept: Refraction.Waiting {
+            var rays = InlineArray<16, Trace.Ray>(repeating: Trace.Ray(origin: .zero, direction: .zero))
+
+            subscript(index: Int32) -> Trace.Ray {
+                get { rays[Int(index)] }
+                set { rays[Int(index)] = newValue }
+            }
+        }
+
         static let glass = Refraction.Interface<Double>(from: .vacuum, into: Refraction.Index(1.5))
         static let down = Vector<3, Double>([0.6, -0.8, 0])
         static let up = Vector<3, Double>([0, 1, 0])
@@ -89,7 +98,7 @@
                     entering: Self.ray,
                     normal: Self.up,
                     index: Refraction.Index(1.5),
-                    keeping: Trace.Rays.self,
+                    keeping: Kept.self,
                     next: { ray in ray.inside ? Trace.Surface(distance: 1, normal: Vector([0, -1, 0]), number: 1) : nil },
                     leaving: { ray in total += ray.weight }
                 )

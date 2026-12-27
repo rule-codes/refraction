@@ -1,0 +1,219 @@
+[
+  {
+    "place": "Sources/Refraction/Refraction.Ball.Focal.swift init arithmetic",
+    "digest": "1facb3e2a08a9cec-100efa2fb6a29b7f",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 2 of this line and rounds where it must, and floating-point products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Ball.Focal.swift init arithmetic",
+    "digest": "cfb5df141b9260c1-100efa2fb6a29b7f",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Ball.swift lens arithmetic",
+    "digest": "377cfddc7ca70c33-2da0b170a64be7a4",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 2 of this line and rounds where it must, and floating-point products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Cauchy.swift b arithmetic",
+    "digest": "67a930849a616449-bc614ae0c0fe248f",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift refracted arithmetic",
+    "digest": "bd88d33d3839fa58-10a38e6b0994b99d",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences, products and quotients never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift refracted arithmetic",
+    "digest": "625491c8cb8e1e98-10a38e6b0994b99d",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences, products and quotients never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift refracted index",
+    "digest": "0acd446a515305f7-10a38e6b0994b99d",
+    "claim": "safe",
+    "reason": "InlineArray's initializer calls the closure with each index below its count. The result is a Vector<N, Scalar>, and Vector declares components as InlineArray<N, Scalar>, so the count is N, that of direction as well.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift refracted index",
+    "digest": "3db8d3b83e46911f-10a38e6b0994b99d",
+    "claim": "safe",
+    "reason": "InlineArray's initializer calls the closure with each index below its count. The result is a Vector<N, Scalar>, and Vector declares components as InlineArray<N, Scalar>, so the count is N, that of normal as well.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift reflectance arithmetic",
+    "digest": "c278a37135d5b1a6-8e267d1fc170e026",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences, products and quotients never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift reflectance arithmetic",
+    "digest": "faeb2b5d6e7f6820-8e267d1fc170e026",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences, products and quotients never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift transmittance arithmetic",
+    "digest": "f3943f001b5c4479-8e267d1fc170e026",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences, products and quotients never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift transmittance arithmetic",
+    "digest": "d20bcf731caca093-8e267d1fc170e026",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences, products and quotients never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift transmittance arithmetic",
+    "digest": "fdab943aadf7e32b-8e267d1fc170e026",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 2 of this line and rounds where it must, and floating-point products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Interface.swift transmittance arithmetic",
+    "digest": "659bd48534bbf4ba-8e267d1fc170e026",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 2 of this line and rounds where it must, and floating-point products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Lens.swift power arithmetic",
+    "digest": "9e90621f270fdc1e-837c2d16d73f8b17",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Lens.swift power arithmetic",
+    "digest": "7fa12b103a72e235-837c2d16d73f8b17",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Schlick.swift reflectance arithmetic",
+    "digest": "0530cc1a5a6e49fa-ddc8c0d8e96d8388",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences and products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Schlick.swift reflectance arithmetic",
+    "digest": "8933dc7098f7fb08-ddc8c0d8e96d8388",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences and products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Schlick.swift reflectance arithmetic",
+    "digest": "cd95294bdf6c84e5-ddc8c0d8e96d8388",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences and products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Schlick.swift reflectance arithmetic",
+    "digest": "43194ac1693a5d2b-ddc8c0d8e96d8388",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences and products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Trace.Rays.swift subscript index",
+    "digest": "53434857a983e3cc-a44b865f8763b095",
+    "claim": "safe",
+    "reason": "Only Pending reads and writes Rays. It does so at count, which is below 16 by the guard of append and at least 0 by that of removeLast, and at place and lightest, which are 0 or run from 1 to below 16. rays holds 16.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Trace.Rays.swift subscript index",
+    "digest": "a31e5110cb5d1280-a44b865f8763b095",
+    "claim": "safe",
+    "reason": "Only Pending reads and writes Rays. It does so at count, which is below 16 by the guard of append and at least 0 by that of removeLast, and at place and lightest, which are 0 or run from 1 to below 16. rays holds 16.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Trace.swift run arithmetic",
+    "digest": "6888c138e36792ed-e67c4bc23b918f8b",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1 of this line and rounds where it must, and floating-point differences never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Wavelength.swift init arithmetic",
+    "digest": "ef57c9a8643bddd2-fb453d5da368010b",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 1_000_000_000 of this line and rounds where it must, and floating-point products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.swift reflected arithmetic",
+    "digest": "e45c6b11371e19a4-a375c4bc114929cf",
+    "claim": "safe",
+    "reason": "Scalar is a BinaryFloatingPoint. Its init(integerLiteral:) takes the literal 2 of this line and rounds where it must, and floating-point products never traps: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.swift reflected index",
+    "digest": "7ee24f1df76dc3e9-a375c4bc114929cf",
+    "claim": "safe",
+    "reason": "InlineArray's initializer calls the closure with each index below its count. The result is a Vector<N, Scalar>, and Vector declares components as InlineArray<N, Scalar>, so the count is N, that of direction as well.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.swift reflected index",
+    "digest": "4f462b9cecaf3017-a375c4bc114929cf",
+    "claim": "safe",
+    "reason": "InlineArray's initializer calls the closure with each index below its count. The result is a Vector<N, Scalar>, and Vector declares components as InlineArray<N, Scalar>, so the count is N, that of normal as well.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.swift dot index",
+    "digest": "80eba6befa4b8ea7-f964f2b07146f3ee",
+    "claim": "safe",
+    "reason": "index starts at 1 and the loop runs while index < N. a is a Vector<N, Scalar>, whose components are an InlineArray<N, Scalar>.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.swift dot index",
+    "digest": "6c88cf7e20858472-f964f2b07146f3ee",
+    "claim": "safe",
+    "reason": "index starts at 1 and the loop runs while index < N. b is a Vector<N, Scalar>, whose components are an InlineArray<N, Scalar>.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Trace.swift run call",
+    "digest": "b5d2b2325b0bb194-e67c4bc23b918f8b",
+    "claim": "safe",
+    "reason": "scaled(by:) stops only for an integer scalar whose product does not fit. Refraction.Trace is declared for a BinaryFloatingPoint Scalar only, whose products never trap: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  },
+  {
+    "place": "Sources/Refraction/Refraction.Trace.swift run call",
+    "digest": "e20741ddd3558592-e67c4bc23b918f8b",
+    "claim": "safe",
+    "reason": "scaled(by:) stops only for an integer scalar whose product does not fit. Refraction.Trace is declared for a BinaryFloatingPoint Scalar only, whose products never trap: a result too large is infinite and an undefined one is NaN.",
+    "writer": 9687
+  }
+]

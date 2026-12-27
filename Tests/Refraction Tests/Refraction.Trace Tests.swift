@@ -42,5 +42,36 @@ extension `Refraction Tests` {
             #expect(exit.length == 7)
             #expect(exit.inside)
         }
+
+        @Test
+        func `A ray that has met as many interfaces as can be counted leaves as it came`() {
+            let ray = Trace.Ray(origin: .zero, direction: Vector([0, 0, -1]), depth: .max)
+            #expect(Self.exits(Trace(interfaces: .max), ray) { _ in nil } == [ray])
+            let last = Trace.Ray(origin: .zero, direction: Vector([0, 0, -1]), depth: .max - 1)
+            let exits = Self.exits(Trace(interfaces: .max), last) { _ in Trace.Surface(distance: 1, normal: up) }
+            #expect(!exits.isEmpty && exits.allSatisfy { $0.depth == .max })
+        }
+
+        @Test(arguments: [0, Double.pi * 0.48])
+        func `When more than sixteen rays wait, the sixteen heaviest are kept`(angle: Double) {
+            let share = Interface(from: .vacuum, into: 1.5).reflectance(cosine: Double.cos(angle))
+            var met = 1
+            let exits = Self.exits(Trace(interfaces: 99, least: 0, branch: 0), Trace.Ray(origin: .zero, direction: incoming(angle))) { _ in
+                guard met < 16 else { return nil }
+                met += 1
+                return Trace.Surface(distance: 1, normal: up)
+            }
+            var weights: [Double] = []
+            var left = 1.0
+            for _ in 0..<16 {
+                weights.append(left * (1 - share))
+                left *= share
+            }
+            weights.append(left)
+            #expect(exits.count == 16)
+            for (kept, weight) in zip(exits.map(\.weight).sorted(by: >), weights.sorted(by: >)) {
+                #expect(`Refraction Tests`.close(kept / weight, 1, within: 1e-9))
+            }
+        }
     }
 }

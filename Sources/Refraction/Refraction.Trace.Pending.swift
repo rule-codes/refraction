@@ -19,7 +19,7 @@ extension Refraction.Trace.Pending {
     @inlinable
     @inline(always)
     internal mutating func append(_ ray: Refraction.Trace<Scalar>.Ray) {
-        guard count == 16 else {
+        guard count >= 16 else {
             rays[count] = ray
             count &+= 1
             return
@@ -31,5 +31,13 @@ extension Refraction.Trace.Pending {
             place &+= 1
         }
         if ray.weight > rays[lightest].weight { rays[lightest] = ray }
+    }
+
+    @inlinable
+    @inline(always)
+    internal mutating func removeLast() -> Refraction.Trace<Scalar>.Ray? {
+        guard count > 0 else { return nil }
+        count &-= 1
+        return rays[count]
     }
 }

@@ -38,7 +38,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Refraction.Schlick` (struct)
 - `Refraction.Trace` (struct)
 - `Refraction.Trace.Ray` (struct)
-- `Refraction.Trace.Rays` (struct)
 - `Refraction.Trace.Surface` (struct)
 - `Refraction.Waiting` (protocol)
 - `Refraction.Wavelength` (struct)

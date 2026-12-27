@@ -75,6 +75,12 @@ extension `Refraction Tests` {
         }
 
         @Test
+        func `Light along the boundary between equal media goes on along it`() {
+            let along = Angle.Radian.Value<Double>(_unchecked: Double.pi / 2)
+            #expect(Interface(from: 1.5, into: 1.5).refracted(incidence: along) == .transmitted(along))
+        }
+
+        @Test
         func `Light crossing back the other way leaves in the direction it came`() throws {
             let interface = Interface(from: .vacuum, into: 1.5)
             for angle in angles {
@@ -113,6 +119,7 @@ extension `Refraction Tests` {
             #expect(Refraction.reflected(Vector<3, Double>([0.6, 0, -0.8]), at: up) == Vector([0.6, 0, 0.8]))
             #expect(Refraction.reflected(Vector<3, Double>([0, 0, -1]), at: up) == Vector([0, 0, 1]))
             #expect(Refraction.reflected(Vector<3, Double>([0, 1, 0]), at: up) == Vector([0, 1, 0]))
+            #expect(Refraction.reflected(Vector<0, Double>([]), at: Vector([])) == Vector([]))
             let outcome = Refraction.Outcome<Int>.totalInternalReflection(3)
             #expect(outcome.value == 3 && outcome.transmission == nil)
         }

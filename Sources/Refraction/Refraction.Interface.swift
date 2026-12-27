@@ -41,7 +41,7 @@ extension Refraction.Interface where Scalar: Trigonometry.Circular {
     @inlinable
     public func refracted(incidence: Angle.Radian.Value<Scalar>) -> Refraction.Outcome<Angle.Radian.Value<Scalar>> {
         let sine = ratio * incidence.sin.value
-        guard abs(sine) <= 1 else { return .totalInternalReflection(incidence) }
+        guard sine.magnitude <= 1 else { return .totalInternalReflection(incidence) }
         return .transmitted(Angle.Radian.Value<Scalar>.asin(Scale(sine)))
     }
 
