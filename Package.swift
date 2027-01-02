@@ -4,7 +4,10 @@ import PackageDescription
 let package = Package(
     name: "refraction",
     platforms: [.macOS(.v27), .iOS(.v27), .tvOS(.v27), .watchOS(.v27), .visionOS(.v27)],
-    products: [.library(name: "Refraction", targets: ["Refraction"])],
+    products: [
+        .library(name: "Refraction", targets: ["Refraction"]),
+        .library(name: "Refraction Test Support", targets: ["Refraction Test Support"]),
+    ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/angle", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
@@ -18,9 +21,18 @@ let package = Package(
                 .product(name: "Vector", package: "vector"),
             ]
         ),
+        .target(
+            name: "Refraction Test Support",
+            dependencies: [
+                .target(name: "Refraction"),
+                .product(name: "Vector", package: "vector"),
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Refraction Tests",
             dependencies: [
+                .target(name: "Refraction Test Support"),
                 .target(name: "Refraction"),
                 .product(name: "Numeric", package: "numeric"),
             ]
